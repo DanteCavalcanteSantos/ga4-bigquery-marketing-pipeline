@@ -409,6 +409,79 @@ totais (360.129 sessões, 270.154 usuários, conversão 1,35%) e a contagem por 
 importar `fct_purchases`, `mart_product_daily` e `mart_cohort_weekly`, relação por
 `session_key` e tabela calendário.
 
+### 04/12/2026 — Fase 7, importação das marts
+
+- O `.pbix` passou de 20 KB para 777 KB (salvo em 03/12): a `fct_sessions` carregou. **Os totais
+  (360.129 sessões, 270.154 usuários) ainda não foram conferidos.**
+- Segundo o Dante, `fct_purchases` e `mart_product_daily` já foram importadas.
+  **Falta importar a `mart_cohort_weekly`.**
+- O Dante ainda **não estudou** `fct_purchases`, `mart_product_daily` e `mart_cohort_weekly`.
+- Conceitos corrigidos: coorte **não** é Pareto/80-20. Coorte é o grupo que chegou na mesma
+  semana; o que se mede nele é a retenção. A concentração de receita (Pareto) é outra análise,
+  que pode sair da `fct_purchases` mais tarde. Lead é um estágio do funil (interessado que deixou
+  contato) e não existe neste e-commerce.
+- Reforçado: `LIMIT` não reduz custo; usar a aba **Visualização** do console (grátis).
+- Branch atual: `feat/powerbi-inicio` (commit `6555e09`, `.pbix` modificado sem commit).
+
+**Próximo passo:** importar a `mart_cohort_weekly`; abrir a Visualização dela e dizer a
+`retention_rate` da semana 1 de uma turma. Depois: conferir os totais da `fct_sessions`, estudar
+`fct_purchases` e `mart_product_daily`, relação por `session_key` e tabela calendário.
+
+### 05/12/2026 — como inspecionar as marts
+
+- Sem avanço no Power BI. Não confirmado se a `mart_cohort_weekly` já foi importada.
+- Explicado: não existe `SELECT * FROM all` (uma query por tabela). Nas marts, `SELECT *` custa
+  pouco (`fct_sessions` ~87 MiB; as outras, até 5 MiB). Opções grátis: **Exibição de dados** do
+  Power BI (tabelas já importadas), abas **Visualização**, **Esquema** e **Detalhes** do console e
+  o aviso de bytes do editor (dry run automático) antes de executar.
+- Colunas da `fct_sessions`: a mart tem 24 e a query do Power BI importa 19. Ficaram de fora
+  `ga_session_id`, `session_number`, `session_start`, `session_campaign` e `landing_page`.
+  Princípio: a mart pode ter mais do que o dashboard usa; o corte é na importação. Candidata a
+  sair da própria mart: `ga_session_id` (redundante com a `session_key`). **Não alterado.**
+
+**Próximo passo:** perguntar se a `mart_cohort_weekly` foi importada. Depois: olhar a
+`fct_purchases` na Exibição de dados e tirar as dúvidas de colunas; conferir os totais da
+`fct_sessions`; relação por `session_key` e tabela calendário.
+
+### 06/12/2026 — retomada adiada
+
+- O Dante voltou com a meta de terminar o projeto. Confirmado: a `mart_cohort_weekly` **ainda
+  não foi importada**. Sem avanço técnico; continuidade combinada para o dia seguinte.
+- Sugestão para destravar: em sessão curta, fazer só a importação (~5 min) e salvar o `.pbix`.
+
+**Próximo passo:** importar a `mart_cohort_weekly` (conector Google BigQuery, dataset `marts`)
+e salvar o `.pbix`. Depois: conferir as 4 tabelas na Exibição de dados, os totais da
+`fct_sessions` (360.129 sessões, 270.154 usuários), a relação por `session_key` e a tabela
+calendário.
+
+### 08/12/2026 — Claude conectado ao Power BI Desktop; 4 marts no modelo
+
+- O Claude conecta no Power BI Desktop aberto via porta local do `msmdsrv` (lida em
+  `%LOCALAPPDATA%\Microsoft\Power BI Desktop\AnalysisServicesWorkspaces\...\Data\msmdsrv.port.txt`;
+  muda a cada abertura) com a `AdomdClient` 15.0 do GAC. DMV para ler, TMSL para escrever.
+- Conferido no modelo: `fct_sessions` 360.129 linhas, 270.154 usuários, 4.848 sessões com
+  compra (1,35%); `fct_purchases` 5.372 linhas, US$ 340.647; `mart_product_daily` 51.116 linhas.
+- Com aval do Dante, o Claude importou a `mart_cohort_weekly` via TMSL (`create` + `refresh`),
+  mesma fonte M das outras: 104 linhas, 14 turmas, nenhuma com ativos > turma. Turma de
+  26/10/2020: 1.974 usuários, semana 1 = 6,2%. **Caminho sem suporte oficial da Microsoft**;
+  backup (anterior à importação) em `Dashboards/backup/`, pasta fora do Git.
+- Primeira e última turma são semanas parciais (dados começam em 01/11/2020, um domingo).
+- Relações: só as automáticas de "Data/hora automática". **Falta `session_key`** entre
+  `fct_purchases` e `fct_sessions`.
+- Combinado: métricas e visuais ficam para a próxima sessão.
+
+- `.pbix` salvo pelo Dante com as 4 tabelas. `docs/tabelas-e-metricas.md` atualizado com os
+  números reais do modelo: funil (77.020 → 15.188 → 11.106 → 4.848 sessões), retenção da semana 1
+  caindo de ~5% (nov) para ~2,4% (fim de dez), `shipping_value` vazia, `payment_type` sem uso,
+  cupom em 52% das compras. Resolvido: 1,35% = sessões com compra ÷ sessões; 1,49% = pedidos ÷
+  sessões.
+- **A conferir:** `item_views` (2,7 mi) e `add_to_carts` (667 mil) da `mart_product_daily` são
+  muito maiores que as sessões com essas etapas; contam itens dentro dos eventos.
+- Commit e push na `feat/powerbi-inicio` com aval do Dante; PR aberta.
+
+**Próximo passo:** o Dante avaliar e mergear a PR. Depois: relação por `session_key`, tabela
+calendário (e desligar a Data/hora automática), medidas DAX e visuais.
+
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
 
