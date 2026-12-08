@@ -479,8 +479,23 @@ calendário.
   muito maiores que as sessões com essas etapas; contam itens dentro dos eventos.
 - Commit e push na `feat/powerbi-inicio` com aval do Dante; PR aberta.
 
-**Próximo passo:** o Dante avaliar e mergear a PR. Depois: relação por `session_key`, tabela
-calendário (e desligar a Data/hora automática), medidas DAX e visuais.
+- PR #5 atualizada (já existia para a branch): título e descrição cobrindo 22/11 a 08/12.
+- Explicado: design system pequeno (cores, tipografia, cartão de KPI, grade) no Figma + **arquivo
+  de tema `.json`** no Power BI (versionável, vai para `templates/powerbi/`). Figma também serve
+  para o fundo das páginas. Fica para depois das medidas.
+- **Relação criada pelo Dante:** `fct_purchases.session_key` (*) → `fct_sessions.session_key` (1).
+  Primeira tentativa deu erro por estar em 1:1 (sessão com 2 pedidos é normal). **O filtro ficou em
+  "Ambos": falta trocar para "Única"** (não conferido de novo). `.pbix` com a relação salvo às
+  20:47, commitado e enviado na PR #5.
+- Uma consulta DAX de teste (receita por canal via relação) travou e foi cancelada; refazer.
+- Explicado: `marts` = ouro (nomenclatura Dataform/dbt; medallion só no README) e por que o
+  Power BI lê a ouro (custo, grão pronto, lógica num lugar só).
+
+**Próximo passo:** trocar o filtro da relação para "Única" e salvar; o Claude confere e refaz o
+teste de receita por canal. Depois: tabela calendário `dCalendario` ligada a `fct_sessions[data]`,
+`fct_purchases[purchase_date]` e `mart_product_daily[event_date]` (a coorte fica solta), desligar
+a Data/hora automática, e as medidas DAX (o Dante escreve, o Claude confere rodando no modelo).
+PR #5 aguarda merge.
 
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
