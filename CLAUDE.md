@@ -497,6 +497,31 @@ teste de receita por canal. Depois: tabela calendário `dCalendario` ligada a `f
 a Data/hora automática, e as medidas DAX (o Dante escreve, o Claude confere rodando no modelo).
 PR #5 aguarda merge.
 
+### 10/12/2026 — PR #5 mergeada; calendário e medidas
+
+- PR #5 mergeada pelo Claude a pedido do Dante. Branch nova: `feat/powerbi-modelo`.
+- O `.pbix` deu erro ao abrir depois da atualização do Windows; na segunda tentativa abriu.
+- Nova divisão: o Claude faz o modelo (calendário, medidas, tema); o Dante faz os visuais, em
+  tarefas curtas. O Dante vai pedir coisas durante o expediente, de outro computador.
+- Backup: `Dashboards/backup/Dashboard_Marketing_Digital_backup_20261210.pbix`.
+- `dCalendario` criada via TMSL (tabela calculada, de MIN a MAX de `fct_sessions[data]`: 92 dias).
+- Relações via TMSL/XMLA **falharam** (TMSL não tem objeto relationship). A biblioteca TOM foi
+  baixada do NuGet (assinada pela Microsoft, na scratchpad), mas **carregá-la foi bloqueado pelo
+  classificador de permissões**. Relações ficaram com o Dante, pela tela.
+- **Achado grave:** a `fct_sessions` está em **DirectQuery** (as outras em Import). Cada visual
+  consulta o BigQuery; explica o `.pbix` de 20 KB em 22/11 e as consultas que travaram. Precisa
+  virar Import. Os testes de medidas de hoje rodaram ~26 consultas no BigQuery por causa disso.
+- `Dashboards/medidas.dax`: 26 medidas testadas no modelo (DEFINE MEASURE, sem gravar).
+  Correção: **abandono de carrinho = 81,2%** (sessões com carrinho que não compraram na mesma
+  sessão), não 68%. Retenção semana 1 (todas as turmas) = 3,8%.
+
+- `.pbix` salvo pelo Dante às 18:44 (com a `dCalendario`) e commitado na `feat/powerbi-modelo`. O Dante vai
+  usar o fim de semana (12–13/12) para avançar.
+
+**Próximo passo:** o Dante muda a `fct_sessions` para Importar, faz as relações (tabela na
+conversa de 10/12) e marca a `dCalendario` como tabela de datas. Depois: tabela `_Medidas` e
+colar as medidas do bloco 1.
+
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
 

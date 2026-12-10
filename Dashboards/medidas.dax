@@ -1,0 +1,49 @@
+// Medidas DAX do dashboard. Fonte única: copiar daqui para o Power BI.
+// Como criar: selecione a tabela _Medidas > Ferramentas de tabela > Nova medida > cole UMA medida.
+// Valor esperado (período inteiro) no comentário ao lado de cada uma, conferido no modelo em 10/12/2026.
+
+// ── Bloco 1: base (fct_sessions e fct_purchases) ─────────────────────────────
+
+Sessoes = COUNTROWS ( fct_sessions )                                   // 360.129
+Usuarios = DISTINCTCOUNT ( fct_sessions[id_usuario] )                  // 270.154
+Pedidos = COUNTROWS ( fct_purchases )                                  // 5.372
+Receita = SUM ( fct_purchases[revenue] )                               // 340.647
+
+// ── Bloco 2: taxas e médias ──────────────────────────────────────────────────
+
+Sessoes com Compra = CALCULATE ( [Sessoes], fct_sessions[comprou] = TRUE () )      // 4.848
+Taxa de Conversao = DIVIDE ( [Sessoes com Compra], [Sessoes] )                     // 1,35%
+Ticket Medio = DIVIDE ( [Receita], [Pedidos] )                                     // 63,41
+Receita por Sessao = DIVIDE ( [Receita], [Sessoes] )                               // 0,95
+Itens por Pedido = DIVIDE ( SUM ( fct_purchases[total_item_quantity] ), [Pedidos] ) // 3,99
+Taxa de Engajamento = DIVIDE ( CALCULATE ( [Sessoes], fct_sessions[sessao_engajada] = TRUE () ), [Sessoes] ) // 88,9%
+% Sessoes de Novos = DIVIDE ( CALCULATE ( [Sessoes], fct_sessions[usuario_novo] = TRUE () ), [Sessoes] )     // 72,5%
+% Pedidos com Cupom = DIVIDE ( CALCULATE ( [Pedidos], fct_purchases[coupon] <> "" ), [Pedidos] )             // 52,1%
+
+// ── Bloco 3: funil (fct_sessions) ────────────────────────────────────────────
+
+Funil 1 Viu Produto = CALCULATE ( [Sessoes], fct_sessions[viu_produto] = TRUE () )        // 77.020
+Funil 2 Carrinho = CALCULATE ( [Sessoes], fct_sessions[adicionou_carrinho] = TRUE () )    // 15.188
+Funil 3 Checkout = CALCULATE ( [Sessoes], fct_sessions[iniciou_checkout] = TRUE () )      // 11.106
+Funil 4 Compra = [Sessoes com Compra]                                                     // 4.848
+Taxa Produto para Carrinho = DIVIDE ( [Funil 2 Carrinho], [Funil 1 Viu Produto] )         // 19,7%
+Taxa Carrinho para Checkout = DIVIDE ( [Funil 3 Checkout], [Funil 2 Carrinho] )           // 73,1%
+Taxa Checkout para Compra = DIVIDE ( [Funil 4 Compra], [Funil 3 Checkout] )               // 43,7%
+Abandono de Carrinho =
+    1 - DIVIDE (
+        CALCULATE ( [Sessoes], fct_sessions[adicionou_carrinho] = TRUE (), fct_sessions[comprou] = TRUE () ),
+        [Funil 2 Carrinho]
+    )                                                                                     // 81,2%
+
+// ── Bloco 4: produtos (mart_product_daily) ───────────────────────────────────
+
+Receita Produtos = SUM ( mart_product_daily[item_revenue] )                       // 340.601
+Unidades Vendidas = SUM ( mart_product_daily[units_purchased] )                   // 21.428
+Visualizacoes de Item = SUM ( mart_product_daily[item_views] )                    // 2,7 mi (itens dentro dos eventos)
+Taxa Visto para Comprado = DIVIDE ( [Unidades Vendidas], [Visualizacoes de Item] ) // 0,78% no total; comparar produtos entre si
+
+// ── Bloco 5: retenção (mart_cohort_weekly) ───────────────────────────────────
+// Soma antes de dividir: nunca a média de retention_rate.
+
+Retencao = DIVIDE ( SUM ( mart_cohort_weekly[active_users] ), SUM ( mart_cohort_weekly[cohort_size] ) )
+Retencao Semana 1 = CALCULATE ( [Retencao], mart_cohort_weekly[weeks_since_first_visit] = 1 )  // 3,8%
