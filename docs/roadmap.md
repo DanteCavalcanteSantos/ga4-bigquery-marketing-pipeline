@@ -83,7 +83,7 @@ Tabelas prontas para o Power BI, já agregadas.
 
 ## Fase 7 — Power BI
 
-- [ ] Conectar às marts em modo Import (nunca na `events_*`)
+- [x] Conectar às marts em modo Import (nunca na `events_*`) — as 4 marts no modelo (08/12)
 - [ ] Modelo estrela: fatos + dimensão calendário + dimensões de canal, produto e país
 - [ ] Medidas DAX dos KPIs da Fase 3
 - [ ] Página 1: visão geral (KPIs e tendência)

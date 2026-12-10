@@ -373,6 +373,130 @@ em modo Import (conector Google BigQuery, projeto `portfolio-marketing-digital`)
 relacionar `fct_purchases.session_key` → `fct_sessions.session_key`; criar tabela
 calendário ligada a `session_date`; medidas DAX dos KPIs de `docs/perguntas-negocio.md`.
 
+### 22/11/2026 — Fase 7 começa: primeira tabela no Power BI
+
+- PR #4 (registro do dia 20) aberta e mergeada pelo Dante.
+- Explicada a `fct_sessions` em 5 blocos (quem/quando, origem, dispositivo, comportamento e
+  funil, receita) e o papel dos datasets: `staging` (prata), `marts` (ouro, a única que o Power
+  BI lê) e `assertions` (views de teste; vazio = passou).
+- Plugins: o Dante conectou o **conector Google Cloud BigQuery** no Claude (ainda não carregou
+  na sessão do VS Code). Regra: o Claude usa só as ferramentas de leitura, estima o custo antes
+  e só lê a `marts`. DAX Studio e Tabular Editor 2 são programas do Windows (não plugins do
+  Claude), para quando chegarem as medidas DAX.
+- Review da primeira query do Dante: `has_add_cart` não existe (`has_add_to_cart`);
+  `DISTINCT` desnecessário (tabela já é única por sessão, garantido pelo teste); `DISTINCT` +
+  `ORDER BY` em coluna renomeada dá erro; faltava `session_key` (ponte com a
+  `fct_purchases`), as 4 etapas do funil, `is_new_user` e `country`; `tempo_de_pagina` era nome
+  enganoso (é o tempo engajado da sessão).
+- Campanhas: **fora do dashboard.** Campanha real (Data Share Promo, NewYear, Holiday,
+  BlackFriday) é ~1.500 sessões (0,4%) e ~US$ 1,7 mil; o resto é `(organic)`, `(referral)`,
+  `(direct)`, `(not set)`, `<Other>` e `(data deleted)`. Citar como limitação no README.
+- Acrescentadas `origem` e `midia` para abrir o canal no detalhe (mostrar a autorreferência da
+  loja dentro de "Referência").
+- Conector do Power BI: Projeto de Cobrança e ID do Projeto = `portfolio-marketing-digital`;
+  API de Armazenamento vazia (se der erro de Storage API, usar `false`). Usada a **Instrução
+  SQL** (versionada em `Dashboards/queries/fct_sessions.sql`); os apelidos em português vão
+  para o Dataform depois, e o Power BI passa a só importar.
+- A prévia do conector mostrou só `(data deleted)` em `origem`/`midia`: é amostra das primeiras
+  linhas, não falta de dado (na tabela: organic 103 mil, referral 84 mil etc.). ~7% das sessões
+  têm `pageviews = 0` (só outros eventos): comportamento do GA4, não erro.
+- Arquivo salvo em `Dashboards/Dashboard_Marketing_Digital.pbix` (pasta escolhida pelo Dante;
+  o `.pbip` foi sugerido, mas ficou `.pbix`). **Com 20 KB, o arquivo parece não ter os dados
+  carregados:** conferir se o "Carregar" terminou antes de salvar.
+
+**Próximo passo:** abrir o `.pbix`, confirmar que a `fct_sessions` carregou e validar os
+totais (360.129 sessões, 270.154 usuários, conversão 1,35%) e a contagem por `midia`. Depois:
+importar `fct_purchases`, `mart_product_daily` e `mart_cohort_weekly`, relação por
+`session_key` e tabela calendário.
+
+### 04/12/2026 — Fase 7, importação das marts
+
+- O `.pbix` passou de 20 KB para 777 KB (salvo em 03/12): a `fct_sessions` carregou. **Os totais
+  (360.129 sessões, 270.154 usuários) ainda não foram conferidos.**
+- Segundo o Dante, `fct_purchases` e `mart_product_daily` já foram importadas.
+  **Falta importar a `mart_cohort_weekly`.**
+- O Dante ainda **não estudou** `fct_purchases`, `mart_product_daily` e `mart_cohort_weekly`.
+- Conceitos corrigidos: coorte **não** é Pareto/80-20. Coorte é o grupo que chegou na mesma
+  semana; o que se mede nele é a retenção. A concentração de receita (Pareto) é outra análise,
+  que pode sair da `fct_purchases` mais tarde. Lead é um estágio do funil (interessado que deixou
+  contato) e não existe neste e-commerce.
+- Reforçado: `LIMIT` não reduz custo; usar a aba **Visualização** do console (grátis).
+- Branch atual: `feat/powerbi-inicio` (commit `6555e09`, `.pbix` modificado sem commit).
+
+**Próximo passo:** importar a `mart_cohort_weekly`; abrir a Visualização dela e dizer a
+`retention_rate` da semana 1 de uma turma. Depois: conferir os totais da `fct_sessions`, estudar
+`fct_purchases` e `mart_product_daily`, relação por `session_key` e tabela calendário.
+
+### 05/12/2026 — como inspecionar as marts
+
+- Sem avanço no Power BI. Não confirmado se a `mart_cohort_weekly` já foi importada.
+- Explicado: não existe `SELECT * FROM all` (uma query por tabela). Nas marts, `SELECT *` custa
+  pouco (`fct_sessions` ~87 MiB; as outras, até 5 MiB). Opções grátis: **Exibição de dados** do
+  Power BI (tabelas já importadas), abas **Visualização**, **Esquema** e **Detalhes** do console e
+  o aviso de bytes do editor (dry run automático) antes de executar.
+- Colunas da `fct_sessions`: a mart tem 24 e a query do Power BI importa 19. Ficaram de fora
+  `ga_session_id`, `session_number`, `session_start`, `session_campaign` e `landing_page`.
+  Princípio: a mart pode ter mais do que o dashboard usa; o corte é na importação. Candidata a
+  sair da própria mart: `ga_session_id` (redundante com a `session_key`). **Não alterado.**
+
+**Próximo passo:** perguntar se a `mart_cohort_weekly` foi importada. Depois: olhar a
+`fct_purchases` na Exibição de dados e tirar as dúvidas de colunas; conferir os totais da
+`fct_sessions`; relação por `session_key` e tabela calendário.
+
+### 06/12/2026 — retomada adiada
+
+- O Dante voltou com a meta de terminar o projeto. Confirmado: a `mart_cohort_weekly` **ainda
+  não foi importada**. Sem avanço técnico; continuidade combinada para o dia seguinte.
+- Sugestão para destravar: em sessão curta, fazer só a importação (~5 min) e salvar o `.pbix`.
+
+**Próximo passo:** importar a `mart_cohort_weekly` (conector Google BigQuery, dataset `marts`)
+e salvar o `.pbix`. Depois: conferir as 4 tabelas na Exibição de dados, os totais da
+`fct_sessions` (360.129 sessões, 270.154 usuários), a relação por `session_key` e a tabela
+calendário.
+
+### 08/12/2026 — Claude conectado ao Power BI Desktop; 4 marts no modelo
+
+- O Claude conecta no Power BI Desktop aberto via porta local do `msmdsrv` (lida em
+  `%LOCALAPPDATA%\Microsoft\Power BI Desktop\AnalysisServicesWorkspaces\...\Data\msmdsrv.port.txt`;
+  muda a cada abertura) com a `AdomdClient` 15.0 do GAC. DMV para ler, TMSL para escrever.
+- Conferido no modelo: `fct_sessions` 360.129 linhas, 270.154 usuários, 4.848 sessões com
+  compra (1,35%); `fct_purchases` 5.372 linhas, US$ 340.647; `mart_product_daily` 51.116 linhas.
+- Com aval do Dante, o Claude importou a `mart_cohort_weekly` via TMSL (`create` + `refresh`),
+  mesma fonte M das outras: 104 linhas, 14 turmas, nenhuma com ativos > turma. Turma de
+  26/10/2020: 1.974 usuários, semana 1 = 6,2%. **Caminho sem suporte oficial da Microsoft**;
+  backup (anterior à importação) em `Dashboards/backup/`, pasta fora do Git.
+- Primeira e última turma são semanas parciais (dados começam em 01/11/2020, um domingo).
+- Relações: só as automáticas de "Data/hora automática". **Falta `session_key`** entre
+  `fct_purchases` e `fct_sessions`.
+- Combinado: métricas e visuais ficam para a próxima sessão.
+
+- `.pbix` salvo pelo Dante com as 4 tabelas. `docs/tabelas-e-metricas.md` atualizado com os
+  números reais do modelo: funil (77.020 → 15.188 → 11.106 → 4.848 sessões), retenção da semana 1
+  caindo de ~5% (nov) para ~2,4% (fim de dez), `shipping_value` vazia, `payment_type` sem uso,
+  cupom em 52% das compras. Resolvido: 1,35% = sessões com compra ÷ sessões; 1,49% = pedidos ÷
+  sessões.
+- **A conferir:** `item_views` (2,7 mi) e `add_to_carts` (667 mil) da `mart_product_daily` são
+  muito maiores que as sessões com essas etapas; contam itens dentro dos eventos.
+- Commit e push na `feat/powerbi-inicio` com aval do Dante; PR aberta.
+
+- PR #5 atualizada (já existia para a branch): título e descrição cobrindo 22/11 a 08/12.
+- Explicado: design system pequeno (cores, tipografia, cartão de KPI, grade) no Figma + **arquivo
+  de tema `.json`** no Power BI (versionável, vai para `templates/powerbi/`). Figma também serve
+  para o fundo das páginas. Fica para depois das medidas.
+- **Relação criada pelo Dante:** `fct_purchases.session_key` (*) → `fct_sessions.session_key` (1).
+  Primeira tentativa deu erro por estar em 1:1 (sessão com 2 pedidos é normal). **O filtro ficou em
+  "Ambos": falta trocar para "Única"** (não conferido de novo). `.pbix` com a relação salvo às
+  20:47, commitado e enviado na PR #5.
+- Uma consulta DAX de teste (receita por canal via relação) travou e foi cancelada; refazer.
+- Explicado: `marts` = ouro (nomenclatura Dataform/dbt; medallion só no README) e por que o
+  Power BI lê a ouro (custo, grão pronto, lógica num lugar só).
+
+**Próximo passo:** trocar o filtro da relação para "Única" e salvar; o Claude confere e refaz o
+teste de receita por canal. Depois: tabela calendário `dCalendario` ligada a `fct_sessions[data]`,
+`fct_purchases[purchase_date]` e `mart_product_daily[event_date]` (a coorte fica solta), desligar
+a Data/hora automática, e as medidas DAX (o Dante escreve, o Claude confere rodando no modelo).
+PR #5 aguarda merge.
+
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
 

@@ -17,3 +17,6 @@ Thumbs.db
 
 # Personal study notes
 docs/estudos/
+
+# Power BI backups (local only)
+Dashboards/backup/
