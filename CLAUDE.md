@@ -85,6 +85,9 @@ Decisões técnicas já tomadas:
 - **O projeto é de aprendizado.** Explicar tudo de forma simples, com analogia quando ajudar.
   O objetivo é o Dante **entender**, não só ter o código pronto. Mostrar dado real (colunas e
   valores) sempre que possível, para ele ter dimensão do que está manipulando.
+- **Mostrar visualmente.** Eu entendo melhor vendo do que lendo. Sempre que um conceito for novo,
+  mostrar um visual junto da explicação: diagrama, tabela com dado real ou um dashboard (o do Claude
+  Data serve de referência para o Power BI).
 - **Vocabulário fixo, uma analogia por conceito:** gaveta = tabela de um dia; caixa com
   divisórias = `RECORD`; lista = `REPEATED`; etiqueta = `key` do `event_params`; tipo do valor =
   `string_value`/`int_value`/etc. Não reutilizar a mesma palavra para coisas diferentes.
@@ -521,6 +524,42 @@ PR #5 aguarda merge.
 **Próximo passo:** o Dante muda a `fct_sessions` para Importar, faz as relações (tabela na
 conversa de 10/12) e marca a `dCalendario` como tabela de datas. Depois: tabela `_Medidas` e
 colar as medidas do bloco 1.
+
+### 19/12/2026 — fct_sessions em Import; dashboard no Claude Data
+
+- O Dante trocou a `fct_sessions` de DirectQuery para **Importar** e salvou (17:39). Conferido pela
+  conexão: as 4 marts em Import, 360.129 sessões, 270.154 usuários; `.pbix` foi de 0,8 MB para 17 MB.
+- O computador desligou sozinho depois do save; nada perdido.
+- **Novo jeito de trabalhar (pedido do Dante, "vamos seguir sempre assim"):** em paralelo ao Power BI,
+  o Claude monta a mesma análise no **Claude Data** (antigo Claude Dashboards, lançado em 10/11/2026).
+  Dashboard: https://claude.ai/artifact/91sbAoniVFEi7p8yyzhmGM (privado). 4 consultas ao vivo no
+  conector BigQuery, só nas `marts` (~30 MB por carga completa; cache de uma semana): KPIs, série
+  diária, canais e funil.
+- Achado: a partir de 26/01/2021, **232 dos 282 pedidos vêm sem receita** na amostra. A queda da receita
+  no fim de janeiro é do dado. Vale para o Power BI e o README.
+- Se as tabelas do sandbox expirarem (~19/01/2027), o dashboard do Claude Data fica sem números até
+  `dataform run`.
+
+- Relações feitas pelo Dante e conferidas (3, todas *:1 e filtro Única; teste por mês bate: 360.129
+  sessões, US$ 340.647). Depois, colunas da `fct_sessions` renomeadas para os nomes da mart (inglês),
+  porque o portfólio mira clientes internacionais. Na troca, a relação `session_date` → `dCalendario`
+  sumiu; o Dante diz que corrigiu, junto com `Sessions` (estava contando `fct_purchases`) e `Revenue`
+  (estava na `fct_sessions`; o certo é `fct_purchases[revenue]`). **Não conferido:** o Power BI já estava
+  fechado; `.pbix` salvo às 22:41.
+- Medidas do bloco 1 em inglês (`Sessions`, `Users`, `Orders`, `Revenue`) na pasta de exibição `1. Base`.
+  `Dashboards/medidas.dax` reescrito com medidas e colunas em inglês e pastas sugeridas por bloco.
+- **Decisão:** construir **página por página** (medidas da página e depois os visuais), seguindo o layout
+  do dashboard do Claude Data.
+- Dashboard do Claude Data ganhou botão **PT/EN**. O Dante o deixou **público**: quem é de fora da
+  organização vê a página, mas não os números ao vivo (oferecido salvar uma cópia fixa para o portfólio).
+- O erro "Incorrect syntax near '`'" nos `.sql` é da extensão de SQL Server (T-SQL), não da query.
+- Pendente no pipeline (oferecido, não feito): traduzir os valores de canal para inglês em
+  `includes/channels.js` (~4,3 GiB para recriar).
+- Meta do Dante: terminar este projeto para começar o site pessoal.
+
+**Próximo passo:** o Claude confere o modelo (relação `session_date`, `Sessions`, `Revenue`, `dCalendario`
+marcada como tabela de datas). Depois o Dante cria `Purchase Sessions`, `Conversion Rate` e
+`Average Order Value` (pasta `2. Rates`) e monta a página 1: 6 cartões, 2 linhas por dia, barras por canal.
 
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
