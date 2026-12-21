@@ -82,6 +82,8 @@ Decisões técnicas já tomadas:
   é o garçom que leva o pedido do cliente à cozinha e traz o prato). Termo técnico vem
   desmembrado: o que é, para que serve, exemplo. Material de estudo vai para
   `docs/estudos/` em `.md`, um arquivo por fase.
+- **Material de estudo pensado para TDAH:** mapa no topo, blocos curtos com estrutura fixa,
+  tabelas e visuais em vez de parágrafos, avisos marcados, feito para consultar com Ctrl+F.
 - **O projeto é de aprendizado.** Explicar tudo de forma simples, com analogia quando ajudar.
   O objetivo é o Dante **entender**, não só ter o código pronto. Mostrar dado real (colunas e
   valores) sempre que possível, para ele ter dimensão do que está manipulando.
@@ -560,6 +562,37 @@ colar as medidas do bloco 1.
 **Próximo passo:** o Claude confere o modelo (relação `session_date`, `Sessions`, `Revenue`, `dCalendario`
 marcada como tabela de datas). Depois o Dante cria `Purchase Sessions`, `Conversion Rate` e
 `Average Order Value` (pasta `2. Rates`) e monta a página 1: 6 cartões, 2 linhas por dia, barras por canal.
+
+### 20/12/2026 — página 1 no Power BI; filtro de data nos dois dashboards
+
+- ADC válida; `gcloud auth login` não é necessário para o projeto.
+- Modelo conferido pela conexão: relação `fct_sessions[session_date]` → `dCalendario[Data]` refeita pelo Dante,
+  `dCalendario` marcada como tabela de datas (o comando também está no menu da Exibição de modelo), filtro por
+  mês bate (nov 108.401 · dez 133.351 · jan 118.377 sessões).
+- Medidas criadas e conferidas: `2. Rates` (Purchase Sessions 4.848, Conversion Rate 1,35%, AOV 63,41) e
+  `3. Funnel` (77.020 → 15.188 → 11.106 → 4.848). Funil = visual **Funil** com as 4 medidas em Valores e
+  categoria vazia (não é barra empilhada).
+- Card de atualização: consulta nula `Last Refresh` (`DateTime.LocalNow()`, roda junto com o Atualizar) + medida
+  `Last Refresh Text`. `NOW()` em medida mostraria a hora atual, não a da carga.
+- Página 1 com tamanho personalizado **1280 × 1800** e rolagem (decisão do Dante: como em agência, uma página
+  longa em vez de dividir). Filtros: só o de data, para não poluir.
+- Formatação de números fica para o fim (decisão do Dante: primeiro valores e gráficos).
+- Claude Data ganhou **filtro de período** (De/Até + "Período inteiro"); as 4 consultas recebem `{{start}}` e
+  `{{end}}` com regra de data. A receita por dia passou a contar pela data da sessão, como no Power BI.
+- Material de estudo `docs/estudos/fase-7-medidas.md` (todas as medidas, funil, card de atualização), escrito
+  pensando em TDAH (regra registrada em *Como trabalhar comigo*).
+- Lista de insights possíveis para as próximas páginas entregue ao Dante (dispositivo, país, novo × recorrente,
+  funil por canal, produtos e Pareto, cupom, coorte, dia da semana).
+
+- Estrutura de páginas aprovada pelo Dante: 1 Overview · 2 Audiência (dispositivo, novo × recorrente, dia da
+  semana, país, engajamento × compra) · 3 Funil e canais (funil por canal, cupom) · 4 Produtos (top 10, Pareto,
+  vitrine que não vende, categorias) · 5 Retenção (coorte em mapa de calor). `item_views` só para comparar produtos;
+  `engagement_time_sec` precisa entrar na query da `fct_sessions`.
+- PR #6 aberta (`feat/powerbi-pagina-1`), aguarda merge do Dante.
+
+**Próximo passo:** o Dante termina a página 1 (gráficos, título, filtro de data, card de atualização). Depois:
+página 2 (Audiência), com as medidas montadas pelo Claude e a mesma página no Claude Data. Formatação e design
+system compartilhado no fim.
 
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
