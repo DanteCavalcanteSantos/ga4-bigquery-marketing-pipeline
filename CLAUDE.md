@@ -584,8 +584,15 @@ marcada como tabela de datas). Depois o Dante cria `Purchase Sessions`, `Convers
 - Lista de insights possíveis para as próximas páginas entregue ao Dante (dispositivo, país, novo × recorrente,
   funil por canal, produtos e Pareto, cupom, coorte, dia da semana).
 
-**Próximo passo:** o Dante termina a página 1 (gráficos, título, filtro de data, card de atualização) e escolhe
-os próximos insights da lista. Depois: formatação e design system compartilhado.
+- Estrutura de páginas aprovada pelo Dante: 1 Overview · 2 Audiência (dispositivo, novo × recorrente, dia da
+  semana, país, engajamento × compra) · 3 Funil e canais (funil por canal, cupom) · 4 Produtos (top 10, Pareto,
+  vitrine que não vende, categorias) · 5 Retenção (coorte em mapa de calor). `item_views` só para comparar produtos;
+  `engagement_time_sec` precisa entrar na query da `fct_sessions`.
+- PR #6 aberta (`feat/powerbi-pagina-1`), aguarda merge do Dante.
+
+**Próximo passo:** o Dante termina a página 1 (gráficos, título, filtro de data, card de atualização). Depois:
+página 2 (Audiência), com as medidas montadas pelo Claude e a mesma página no Claude Data. Formatação e design
+system compartilhado no fim.
 
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
