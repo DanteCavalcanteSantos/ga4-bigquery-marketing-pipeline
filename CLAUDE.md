@@ -594,6 +594,28 @@ marcada como tabela de datas). Depois o Dante cria `Purchase Sessions`, `Convers
 página 2 (Audiência), com as medidas montadas pelo Claude e a mesma página no Claude Data. Formatação e design
 system compartilhado no fim.
 
+### 22/12/2026 — página Audience pronta no Power BI e no Claude Data
+
+- Títulos, formatação e design ficam **todos para o fim** (decisão do Dante). Depois: revisão e publicação.
+- Página **Audience** (1280 × 1100) concluída e conferida pelo arquivo salvo: dispositivo (barras, `Sessions`), novo ×
+  recorrente (rosca), dia da semana e tempo engajado (**colunas + linha**: `Sessions` e `Conversion Rate`), país (**mapa
+  preenchido** com gradiente por `Conversion Rate`; o Azure Maps não está disponível) e card de atualização. Tooltips com
+  a medida `Revenue`, não a soma da coluna.
+- Colunas calculadas na `fct_sessions`: `Engagement Band` (6 faixas) e `Engagement Band Order` (a primeira tentativa
+  virou medida por engano). Classificar por coluna: `Engagement Band`, `Dia Semana` (semana começa na segunda) e `Mes`.
+- Medidas novas em `2. Rates`: `New User Sessions %` (72,5%) e `Engagement Rate` (88,9%).
+- Achados: sessões de 10+ min = 2,6% do total, 28% de conversão e 65% da receita; recorrentes convertem 3,1% contra
+  0,68% dos novos; sexta converte mais, domingo menos.
+- Claude Data (v6): seção "2 · Audiência" com dataset `audience` (~24 MB por carga), rosca e combos iguais ao Power BI.
+  **Pendente:** começar a semana na segunda (no Power BI é seg = 1) e conferir a página aberta.
+- Explicado: receita existe em 3 tabelas, mas é o mesmo dinheiro em grãos diferentes; "planejado" e "faturado" não vêm
+  do GA4 (meta ilustrativa fica como opção). Dashboard em HTML = o Claude escrevendo HTML/CSS/JS, sem API especial.
+- Filtros da Audience: data sincronizada com o Overview; país pelo clique no mapa (filtro cruzado), sem segmentação.
+
+**Próximo passo:** página 3 **Funnel & Channels**. Criar as medidas `3. Funnel\Rates` (View to Cart 19,7%, Cart to
+Checkout 73,1%, Checkout to Purchase 43,7%, Cart Abandonment 81,2%) e em `2. Rates` (`Orders with Coupon %` 52,1%,
+`Revenue per Session` 0,95). Visuais: 3 cartões, **matriz** canal × etapas do funil, ticket médio com × sem cupom.
+
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
 

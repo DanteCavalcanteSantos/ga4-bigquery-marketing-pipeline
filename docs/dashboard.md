@@ -14,8 +14,8 @@
 Dashboard (Power BI: 1280 × 1080 por página, com rolagem · Claude Data: uma página web)
 │
 ├── 1. Overview        quanto veio, quanto vendeu           🟡
-├── 2. Audiência       quem visita, de onde e quando        ⬜
-├── 3. Funil e canais  onde a venda se perde                ⬜
+├── 2. Audiência       quem visita, de onde e quando        ✅
+├── 3. Funil e canais  onde a venda se perde                🟡
 ├── 4. Produtos        o que vende                          ⬜
 └── 5. Retenção        quem volta                           ⬜
 ```
@@ -32,7 +32,7 @@ Filtro em todas as páginas: **só o de data** (`dCalendario[Data]`, estilo "Ent
 | `dCalendario` + relações (Única) + tabela de datas | ✅ | ➖ |
 | Tabela `_Medidas` com pastas | ✅ | ➖ |
 | `Last Refresh` (consulta) + `Last Refresh Text` | ✅ | ✅ (hora em que o Dataform recriou as marts) |
-| Coluna `engagement_time_sec` na query da `fct_sessions` | ⬜ (para a página 2) | ⬜ |
+| Coluna `engagement_time_sec` na query da `fct_sessions` | ✅ | ✅ |
 
 ---
 
@@ -67,11 +67,11 @@ Filtro em todas as páginas: **só o de data** (`dCalendario[Data]`, estilo "Ent
 
 | # | Insight | Pergunta | Visual | Dados | Power BI | Claude Data |
 |---|---|---|---|---|---|---|
-| 1 | Dispositivo | Celular converte menos que desktop? | Barras: conversão e receita | `device_category` | ⬜ | ⬜ |
-| 2 | Novo × recorrente | Quem volta compra mais? | 2 cards de conversão | `is_new_user` | ⬜ | ⬜ |
-| 3 | Dia da semana | Em que dia se vende mais? | Colunas | `dCalendario[Dia Semana]` | ⬜ | ⬜ |
-| 4 | País | De onde vem a receita? | Barras top 10 (ou mapa) | `country` | ⬜ | ⬜ |
-| 12 | Engajamento × compra | Quem fica mais tempo compra mais? | Conversão por faixa de tempo | `engagement_time_sec` ⚠️ importar | ⬜ | ⬜ |
+| 1 | Dispositivo | Celular converte menos que desktop? | Barras: conversão e receita | `device_category` | ✅ | ✅ |
+| 2 | Novo × recorrente | Quem volta compra mais? | Rosca (sessões; receita no Claude Data) | `is_new_user` | ✅ | ✅ |
+| 3 | Dia da semana | Em que dia se vende mais? | Colunas + linha (sessões e conversão) | `dCalendario[Dia Semana]` | ✅ | ✅ |
+| 4 | País | De onde vem a receita? | Mapa preenchido por conversão (barras top 10 no Claude Data) | `country` | ✅ | ✅ |
+| 12 | Engajamento × compra | Quem fica mais tempo compra mais? | Colunas + linha por faixa (`Engagement Band`) | `engagement_time_sec` (já no modelo) | ✅ | ✅ |
 
 ## 3. Funil e canais
 
