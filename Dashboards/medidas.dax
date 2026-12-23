@@ -21,6 +21,8 @@ Items per Order = DIVIDE ( SUM ( fct_purchases[total_item_quantity] ), [Orders] 
 Engagement Rate = DIVIDE ( CALCULATE ( [Sessions], fct_sessions[is_engaged] = TRUE () ), [Sessions] )        // 88,9%
 New User Sessions % = DIVIDE ( CALCULATE ( [Sessions], fct_sessions[is_new_user] = TRUE () ), [Sessions] )   // 72,5%
 Orders with Coupon % = DIVIDE ( CALCULATE ( [Orders], fct_purchases[coupon] <> "" ), [Orders] )              // 52,1%
+AOV With Coupon = CALCULATE ( [Average Order Value], fct_purchases[coupon] <> "" )                     // 63,04
+AOV Without Coupon = CALCULATE ( [Average Order Value], fct_purchases[coupon] = "" )                     // 63,81
 
 // ── Bloco 3: funil · pasta "3. Funnel" (taxas em "3. Funnel\Rates") ─────────
 
