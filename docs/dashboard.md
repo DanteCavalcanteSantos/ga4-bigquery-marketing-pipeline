@@ -77,9 +77,9 @@ Filtro em todas as páginas: **só o de data** (`dCalendario[Data]`, estilo "Ent
 
 | # | Insight | Pergunta | Visual | Dados | Power BI | Claude Data |
 |---|---|---|---|---|---|---|
-| 6 | Funil por canal | Em que etapa cada canal perde gente? | Matriz canal × etapa (%) | `3. Funnel` + `channel` | ⬜ | ⬜ |
-| — | Taxas do funil e abandono | Quanto passa de uma etapa à outra? | Cards | `3. Funnel\Rates` | ⬜ | ⬜ |
-| 5 | Cupom | Pedido com cupom tem ticket maior? | 2 cards de AOV | `fct_purchases[coupon]` | ⬜ | ⬜ |
+| 6 | Funil por canal | Em que etapa cada canal perde gente? | Matriz canal × etapa (%) | `3. Funnel` + `channel` | 🟡 falta cor nas células e `Conversion Rate` em % | ✅ |
+| — | Taxas do funil e abandono | Quanto passa de uma etapa à outra? | 3 cards + colunas das passagens | `3. Funnel\Rates` | ✅ | ✅ |
+| 5 | Cupom | Pedido com cupom tem ticket maior? | Colunas: AOV com × sem cupom | `fct_purchases[coupon]` | ✅ | ✅ |
 
 ## 4. Produtos
 

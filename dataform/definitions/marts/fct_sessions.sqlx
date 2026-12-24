@@ -72,7 +72,8 @@ SELECT
   COALESCE(s.session_source, '(not set)') AS session_source,
   COALESCE(s.session_medium, '(not set)') AS session_medium,
   COALESCE(s.session_campaign, '(not set)') AS session_campaign,
-  ${channels.channelGroup("s.session_medium")} AS channel,
+  ${channels.channelGroup("s.session_medium")} AS channel,          -- nome em inglês
+  ${channels.channelGroup("s.session_medium", "pt")} AS channel_pt, -- nome em português
   s.landing_page,
   s.device_category,
   s.browser,

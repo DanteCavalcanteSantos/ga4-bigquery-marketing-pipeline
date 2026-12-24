@@ -1,0 +1,41 @@
+createOrReplace
+
+	ref table _Medidas
+
+		measure 'View to Cart Rate' = DIVIDE ( [Funnel 2 Add to Cart], [Funnel 1 View Item] )
+			formatString: 0.0%
+			displayFolder: 3. Funnel\Rates
+
+		measure 'Cart to Checkout Rate' = DIVIDE ( [Funnel 3 Checkout], [Funnel 2 Add to Cart] )
+			formatString: 0.0%
+			displayFolder: 3. Funnel\Rates
+
+		measure 'Checkout to Purchase Rate' = DIVIDE ( [Funnel 4 Purchase], [Funnel 3 Checkout] )
+			formatString: 0.0%
+			displayFolder: 3. Funnel\Rates
+
+		measure 'Cart Abandonment Rate' = ```
+				1 - DIVIDE (
+				    CALCULATE ( [Sessions], fct_sessions[has_add_to_cart] = TRUE (), fct_sessions[has_purchase] = TRUE () ),
+				    [Funnel 2 Add to Cart]
+				)
+				```
+			formatString: 0.0%
+			displayFolder: 3. Funnel\Rates
+
+		measure 'Orders with Coupon %' = DIVIDE ( CALCULATE ( [Orders], fct_purchases[coupon] <> "" ), [Orders] )
+			formatString: 0.0%
+			displayFolder: 2. Rates
+
+		measure 'Revenue per Session' = DIVIDE ( [Revenue], [Sessions] )
+			formatString: \$#,0.00
+			displayFolder: 2. Rates
+
+		measure 'AOV With Coupon' = CALCULATE ( [Average Order Value], fct_purchases[coupon] <> "" )
+			formatString: \$#,0.00
+			displayFolder: 2. Rates
+
+		measure 'AOV Without Coupon' = CALCULATE ( [Average Order Value], fct_purchases[coupon] = "" )
+			formatString: \$#,0.00
+			displayFolder: 2. Rates
+

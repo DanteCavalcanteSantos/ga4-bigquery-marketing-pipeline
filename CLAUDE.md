@@ -616,6 +616,31 @@ system compartilhado no fim.
 Checkout 73,1%, Checkout to Purchase 43,7%, Cart Abandonment 81,2%) e em `2. Rates` (`Orders with Coupon %` 52,1%,
 `Revenue per Session` 0,95). Visuais: 3 cartões, **matriz** canal × etapas do funil, ticket médio com × sem cupom.
 
+### 23/12/2026 — página Funnel no Power BI e no Claude Data; canais em inglês no pipeline
+
+- O `docs/dashboard.md` "sumiu" porque a `main` local ficou parada numa versão antiga (o pull de 22/12 falhou com o
+  Power BI aberto). Resolvido: `.pbix` de 22/12 22:28 guardado em `Dashboards/backup/`, `main` sincronizada e branch
+  `feat/powerbi-funil` criada a partir dela.
+- 8 medidas da página 3 testadas no modelo e entregues em `Dashboards/tmdl/pagina3_funnel_medidas.tmdl` (colar na
+  **Exibição TMDL** cria todas, com pasta e formato). Valores: View→Cart 19,7%, Cart→Checkout 73,1%, Checkout→Purchase
+  43,7%, abandono 81,2%, pedidos com cupom 52,1%, receita por sessão 0,95, AOV com cupom 63,04 × sem 63,81 (o cupom não
+  muda o ticket).
+- Prompt em markdown da página 3 entregue ao Dante (para usar em outro chat).
+- Página **Funnel** no Power BI: 3 cartões, matriz canal × etapas e 2 gráficos de colunas (`.pbix` salvo às 16:40).
+  **Pendente:** formatação condicional (gradiente) nas 4 taxas da matriz e `Conversion Rate` em % (aparece 0,01).
+- Claude Data v8: seção "3 · Funil e canais" com dataset `funnel_channels` (~22 MB por carga): cartões, matriz com cor
+  por coluna (canais com menos de 1.000 sessões sem cor), ticket com × sem cupom e passagem entre etapas.
+- **Canais em inglês na fonte** (decisão do Dante: nada de ajuste no Power Query): `includes/channels.js` virou uma lista
+  `[medium, inglês, português]`; a `fct_sessions` ganhou `channel_pt` para o futuro Power BI em português. `dataform run`
+  completo (~4,3 GiB), todas as assertions passaram; as tabelas foram recriadas (expiração do sandbox ~21/02/2027, não
+  conferida). O Dante atualizou o Power BI e os nomes já aparecem em inglês. O Claude Data traduz para PT só na exibição.
+- Achados da matriz: Referral converte 2,97% e passa 56,6% do checkout para compra; Direct perde no fim (27,3%);
+  Unattributed é fraco em todas as etapas.
+
+**Próximo passo:** terminar a matriz (gradiente nas 4 taxas e `Conversion Rate` em %). Depois: página 4 **Products**
+(top 10, Pareto, vitrine que não vende, categorias) e revisar Pareto e árvore de decisão com o Dante. Pendente no
+Claude Data: semana começando na segunda, igual ao Power BI.
+
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
 
