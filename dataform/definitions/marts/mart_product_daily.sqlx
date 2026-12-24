@@ -21,17 +21,31 @@ WITH items AS (
     OR transaction_id IS NULL
     OR transaction_id = '(not set)'
     OR event_datetime = MIN(event_datetime) OVER (PARTITION BY transaction_id, user_pseudo_id)
+),
+
+-- Uma categoria principal por produto: o tipo que mais aparece nos eventos dele (ver includes/categories.js)
+main_category AS (
+  SELECT item_id, ARRAY_AGG(category_group ORDER BY events DESC, category_group LIMIT 1)[OFFSET(0)] AS item_main_category
+  FROM (
+    SELECT item_id, ${categories.categoryGroup("item_category")} AS category_group, COUNT(*) AS events
+    FROM items
+    GROUP BY 1, 2
+  )
+  WHERE category_group IS NOT NULL
+  GROUP BY item_id
 )
 
 SELECT
   event_date,
   item_id,
   ANY_VALUE(item_name) AS item_name,
-  ANY_VALUE(item_category) AS item_category,
+  ANY_VALUE(item_category) AS item_category,                              -- categoria crua do GA4 (varia por página)
+  ANY_VALUE(COALESCE(mc.item_main_category, 'Other')) AS item_main_category, -- categoria principal, uma por produto
   COUNTIF(event_name = 'view_item') AS item_views,
   COUNTIF(event_name = 'add_to_cart') AS add_to_carts,
   COUNTIF(event_name = 'begin_checkout') AS checkouts,
   SUM(IF(event_name = 'purchase', quantity, 0)) AS units_purchased,
   SUM(IF(event_name = 'purchase', item_revenue, 0)) AS item_revenue
 FROM items
+LEFT JOIN main_category AS mc USING (item_id)
 GROUP BY event_date, item_id
