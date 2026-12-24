@@ -1,0 +1,45 @@
+createOrReplace
+
+	ref table _Medidas
+
+		measure 'Product Revenue' = SUM ( mart_product_daily[item_revenue] )
+			formatString: \$#,0
+			displayFolder: 4. Products
+
+		measure 'Units Sold' = SUM ( mart_product_daily[units_purchased] )
+			formatString: #,0
+			displayFolder: 4. Products
+
+		measure 'Item Views' = SUM ( mart_product_daily[item_views] )
+			formatString: #,0
+			displayFolder: 4. Products
+
+		measure 'View to Purchase Rate' = DIVIDE ( [Units Sold], [Item Views] )
+			formatString: 0.00%
+			displayFolder: 4. Products
+
+		measure 'Products Sold' = CALCULATE ( DISTINCTCOUNT ( mart_product_daily[item_name] ), mart_product_daily[units_purchased] > 0 )
+			formatString: #,0
+			displayFolder: 4. Products
+
+		measure 'Pareto Cumulative %' = ```
+				VAR cur = [Product Revenue]
+				VAR tbl = ADDCOLUMNS ( ALLSELECTED ( mart_product_daily[item_name] ), "@r", [Product Revenue] )
+				RETURN DIVIDE ( SUMX ( FILTER ( tbl, [@r] >= cur ), [@r] ), SUMX ( tbl, [@r] ) )
+				```
+			formatString: 0.0%
+			displayFolder: 4. Products
+
+		measure 'Products to 80%' = ```
+				VAR tbl = FILTER ( ADDCOLUMNS ( ALLSELECTED ( mart_product_daily[item_name] ), "@r", [Product Revenue] ), [@r] > 0 )
+				VAR total = SUMX ( tbl, [@r] )
+				VAR withCum = ADDCOLUMNS ( tbl, "@before", VAR r = [@r] RETURN DIVIDE ( SUMX ( FILTER ( tbl, [@r] > r ), [@r] ), total ) )
+				RETURN COUNTROWS ( FILTER ( withCum, [@before] < 0.8 ) )
+				```
+			formatString: #,0
+			displayFolder: 4. Products
+
+		measure 'Products to 80% Share' = DIVIDE ( [Products to 80%], [Products Sold] )
+			formatString: 0.0%
+			displayFolder: 4. Products
+

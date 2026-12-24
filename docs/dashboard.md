@@ -77,7 +77,7 @@ Filtro em todas as páginas: **só o de data** (`dCalendario[Data]`, estilo "Ent
 
 | # | Insight | Pergunta | Visual | Dados | Power BI | Claude Data |
 |---|---|---|---|---|---|---|
-| 6 | Funil por canal | Em que etapa cada canal perde gente? | Matriz canal × etapa (%) | `3. Funnel` + `channel` | 🟡 falta cor nas células e `Conversion Rate` em % | ✅ |
+| 6 | Funil por canal | Em que etapa cada canal perde gente? | Matriz canal × etapa (%) | `3. Funnel` + `channel` | ✅ | ✅ |
 | — | Taxas do funil e abandono | Quanto passa de uma etapa à outra? | 3 cards + colunas das passagens | `3. Funnel\Rates` | ✅ | ✅ |
 | 5 | Cupom | Pedido com cupom tem ticket maior? | Colunas: AOV com × sem cupom | `fct_purchases[coupon]` | ✅ | ✅ |
 
@@ -85,17 +85,17 @@ Filtro em todas as páginas: **só o de data** (`dCalendario[Data]`, estilo "Ent
 
 | # | Insight | Pergunta | Visual | Dados | Power BI | Claude Data |
 |---|---|---|---|---|---|---|
-| 7 | Top produtos | O que mais vende? | Tabela top 10 | `mart_product_daily` | ⬜ | ⬜ |
-| 8 | Pareto (80/20) | Poucos produtos fazem a maior parte da receita? | Barras + % acumulado | `mart_product_daily` | ⬜ | ⬜ |
-| 9 | Vitrine que não vende | Muito visto e pouco comprado? | Dispersão | `item_views` ⚠️ só comparar | ⬜ | ⬜ |
-| 10 | Categorias | Qual categoria puxa a receita? | Treemap | `item_category` | ⬜ | ⬜ |
+| 7 | Top produtos | O que mais vende? | Tabela top 10 | `mart_product_daily` | ✅ | ✅ |
+| 8 | Pareto (80/20) | Poucos produtos fazem a maior parte da receita? | Barras + % acumulado | `mart_product_daily` | ✅ | ✅ |
+| 9 | Vitrine que não vende | Muito visto e pouco comprado? | Dispersão | `item_views` ⚠️ só comparar | ✅ | ✅ |
+| 10 | Categorias | Qual categoria puxa a receita? | Treemap | `item_main_category` (categoria principal, criada no pipeline em 24/12) | ✅ | ✅ |
 
 ## 5. Retenção
 
 | # | Insight | Pergunta | Visual | Dados | Power BI | Claude Data |
 |---|---|---|---|---|---|---|
-| 11 | Coorte semanal | Quem chega volta nas semanas seguintes? | Matriz em escada + mapa de calor | `mart_cohort_weekly` | ⬜ | ⬜ |
-| — | Retenção na semana 1 | Quanto volta logo na semana seguinte? | Card (3,8%) | `Week 1 Retention` | ⬜ | ⬜ |
+| 11 | Coorte semanal | Quem chega volta nas semanas seguintes? | Matriz em escada + mapa de calor | `mart_cohort_weekly` | 🟡 trocar a hierarquia de datas por `cohort_week`; gradiente | ⬜ |
+| — | Retenção na semana 1 | Quanto volta logo na semana seguinte? | Card (3,8%) | `Week 1 Retention` | 🟡 medidas aplicadas | ⬜ |
 
 ---
 

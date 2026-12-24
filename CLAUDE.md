@@ -641,6 +641,33 @@ Checkout 73,1%, Checkout to Purchase 43,7%, Cart Abandonment 81,2%) e em `2. Rat
 (top 10, Pareto, vitrine que não vende, categorias) e revisar Pareto e árvore de decisão com o Dante. Pendente no
 Claude Data: semana começando na segunda, igual ao Power BI.
 
+### 24/12/2026 — página Products completa nos dois dashboards; categoria principal no pipeline; Retention começa
+
+- Matriz da página 3 concluída (gradiente nas 4 taxas, `Conversion Rate` em %). O E-mail (197 sessões) acende forte: nota para o
+  acabamento.
+- Página **Products**: 8 medidas aplicadas pela Exibição TMDL (`Dashboards/tmdl/pagina4_products_medidas.tmdl`, pasta `4. Products`):
+  396 produtos vendidos, 21.428 unidades, **123 produtos (31%) fazem 80% da receita**. Visuais: 4 cartões, tabela top 10 (N superior),
+  Pareto (colunas + linha, eixo X oculto, eixo secundário 0–1), dispersão `Item Views` × `Units Sold`, treemap por categoria.
+- Achado: 421 dos 430 produtos vinham com várias `item_category` (a categoria depende da vitrine), o que duplicava linhas na tabela.
+  **Pipeline:** `includes/categories.js` + `item_main_category` na `mart_product_daily` (a categoria mais frequente do produto; vitrines
+  como Sale e Shop by Brand não contam). `dataform run --actions mart_product_daily --include-dependents`: 468 MiB, assertions OK.
+  Apparel 50,7%; "Other" 17,4% (produtos só vistos em vitrines; nota de limitação).
+- Claude Data v9: seção "4 · Produtos" (dataset `products`, ~3 MB por carga) e a semana da Audiência começando na segunda.
+  **Não vista aberta no navegador.**
+- Página **Retention** começou: 5 medidas em `Dashboards/tmdl/pagina5_retention_medidas.tmdl` (Week 1 = 3,8%, Week 4 = 0,9%,
+  261.148 usuários, 14 turmas) e os visuais rascunhados. **Pendente:** trocar a Hierarquia de Datas por `cohort_week` na matriz e nas
+  colunas (estão mostrando Ano) e o gradiente da matriz.
+- Decisão em aberto: relacionar `mart_cohort_weekly[cohort_week]` com a `dCalendario` (o filtro de data passaria a escolher as turmas
+  pela semana de chegada; a turma de 26/10 fica fora do calendário) ou deixar a página sem filtro de data.
+- Estudos novos em `docs/estudos/`: `arvore-de-decisao.md`, `montar-visual.md` (número = medida, "por" = coluna) e `ideias-depois.md`.
+  Novas regras: explicar com técnica para TDAH também no chat; feedback de desempenho ao fim de tarefa importante; ideias novas vão
+  para a lista e são revisadas no fim do dia.
+- Design system: o Dante vai escolher um; depois, Figma (fundo) + tema `.json` no Power BI e a mesma paleta no Claude Data.
+
+**Próximo passo:** terminar a Retention (hierarquia → `cohort_week`, gradiente, decidir o filtro de data) e montá-la no Claude Data.
+Depois: acabamento (design system, formatação, títulos, notas de limitação, aba "Products " com espaço no fim), README e publicação.
+Pendente de explicar: o processo do Git (modified, untracked, staged, commit, branch, PR e conflito).
+
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
 
