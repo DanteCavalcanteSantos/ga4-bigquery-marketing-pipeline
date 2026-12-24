@@ -1,0 +1,24 @@
+
+createOrReplace
+
+	ref table _Medidas
+
+		measure 'Retention Rate' = DIVIDE ( SUM ( mart_cohort_weekly[active_users] ), SUM ( mart_cohort_weekly[cohort_size] ) )
+			formatString: 0.0%
+			displayFolder: 5. Retention
+
+		measure 'Cohort Users' = CALCULATE ( SUM ( mart_cohort_weekly[cohort_size] ), mart_cohort_weekly[weeks_since_first_visit] = 0 )
+			formatString: #,0
+			displayFolder: 5. Retention
+
+		measure 'Week 1 Retention' = CALCULATE ( [Retention Rate], mart_cohort_weekly[weeks_since_first_visit] = 1 )
+			formatString: 0.0%
+			displayFolder: 5. Retention
+
+		measure 'Week 4 Retention' = CALCULATE ( [Retention Rate], mart_cohort_weekly[weeks_since_first_visit] = 4 )
+			formatString: 0.0%
+			displayFolder: 5. Retention
+
+		measure Cohorts = DISTINCTCOUNT ( mart_cohort_weekly[cohort_week] )
+			formatString: #,0
+			displayFolder: 5. Retention
