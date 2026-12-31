@@ -1,0 +1,149 @@
+{
+  "name": "Marketing Digital",
+  "dataColors": [
+    "#0FA89A",
+    "#CA8A04",
+    "#7C83F5",
+    "#E0559B",
+    "#0E9BD8",
+    "#2DD4BF",
+    "#94A3B8",
+    "#F87171"
+  ],
+  "background": "#233A57",
+  "foreground": "#F1F5F9",
+  "tableAccent": "#14B8A6",
+  "good": "#2DD4BF",
+  "neutral": "#CA8A04",
+  "bad": "#F87171",
+  "minimum": "#1F3A4A",
+  "center": "#0D9488",
+  "maximum": "#5EEAD4",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F1F5F9"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F1F5F9"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F1F5F9"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#A9B8CC"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#182B42"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#182B42"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "background": {
+              "solid": {
+                "color": "#233A57"
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": "#A9B8CC"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "gridlineColor": {
+              "solid": {
+                "color": "#36507A"
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": "#A9B8CC"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "gridlineColor": {
+              "solid": {
+                "color": "#36507A"
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": "#A9B8CC"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#CBD5E1"
+              }
+            }
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F1F5F9"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

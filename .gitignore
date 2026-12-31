@@ -20,3 +20,6 @@ docs/estudos/
 
 # Power BI backups (local only)
 Dashboards/backup/
+
+# Kits de design baixados (terceiros): fica só o que nós criamos (tokens, tema, fundos)
+Dashboards/design/*-design-system/

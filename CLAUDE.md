@@ -668,6 +668,90 @@ Claude Data: semana começando na segunda, igual ao Power BI.
 Depois: acabamento (design system, formatação, títulos, notas de limitação, aba "Products " com espaço no fim), README e publicação.
 Pendente de explicar: o processo do Git (modified, untracked, staged, commit, branch, PR e conflito).
 
+### 28/12/2026 — Retention concluída; design system escolhido; Claude Data v10
+
+- **Retention** terminada pelo Dante com outro modelo e conferida no layout salvo: 4 cartões, matriz `cohort_week` ×
+  `weeks_since_first_visit` com gradiente (sem hierarquia de datas), curva com semanas ≥ 1, colunas da semana 1.
+- Padronização das páginas **pendente** (lista entregue): nomes das abas ("Funnel & Channels", "Products" sem espaço no fim),
+  segmentação de data faltando em Audience e Products e em posições diferentes, título só no Overview, matriz da Retention
+  fora da grade (x=116; padrão x=24, largura 1232), Last Refresh em x=0 (padrão x=24). O Dante está deixando títulos e rótulos
+  em negrito (formatação manual no visual vence o tema).
+- **Design system:** kits baixados em `Dashboards/design/` (Glass Green e Aurora Garden, fora do Git pelo `.gitignore`).
+  Escolhida a **mistura**: base Glass Green (marinho + verde-água) com destaques do Aurora. Criados
+  `Dashboards/design/tokens.json` e `Dashboards/design/theme-marketing-dark.json` (tema do Power BI, ainda não aplicado).
+  Paleta categórica validada para daltonismo no fundo escuro: `#0FA89A, #CA8A04, #7C83F5, #E0559B, #0E9BD8`. Power BI usa
+  Segoe UI (não tem Inter); Inter só no Figma e no Claude Data.
+- Recomendado: título da página e cabeçalho no fundo do Figma; título de cada gráfico no Power BI.
+- **Claude Data v10:** fundo marinho com brilho, cartões de vidro, Inter, paleta nova, treemap em um tom só. **Não vista aberta
+  no navegador.** Falta a seção "5 · Retenção".
+- **Figma conectado** (plano Starter, licença Full): escrita liberada, leitura com limite baixo por mês. Conferir por print.
+- A anotar na revisão: os combos (colunas + linha) usam dois eixos.
+- Nada commitado hoje: commit único no fim (combinado com o Dante). A branch local `feat/powerbi-produtos` já foi mergeada;
+  criar branch nova a partir da `main` atualizada, com o Power BI fechado.
+
+**Próximo passo:** o Dante fecha a padronização e salva; o Claude confere posições e valores. Depois: fundos no Figma
+(1280 × altura de cada página, EN e PT), aplicar o tema, Retention no Claude Data e o commit único com PR.
+
+### 29/12/2026 — Claude Data v11 com os elementos do design system
+
+- **Claude Data v11:** luzes de fundo animadas, ícone com brilho, etiquetas (stack e "Ao vivo"), **menu fixo** de vidro que marca a
+  seção visível, bloco **"Sobre os dados"** (fonte, 92 dias, caminho do dado, limites da amostra), cartões que sobem com brilho no
+  hover, frase-resumo como faixa de destaque, reflexo nos botões e **entrada bloco a bloco** (cartões em sequência). Respeita
+  "reduzir movimento". Fora de propósito: cursor em cobra e inclinação 3D. **Não vista aberta no navegador.**
+- Decisões do Dante: títulos das páginas **no Figma**, usando o máximo do design system; nova aba de **menu + informações dos
+  dados** no Power BI (o texto do bloco "Sobre os dados" serve para ela). Plugin do Figma confirmado no Claude Desktop.
+- O Dante está ajustando no Power BI: filtros de data, títulos dos gráficos e grade x = 24. Lembretes dados: renomear abas,
+  sincronizar segmentações, Retention e Last Refresh em x = 24, deixar ~140 px livres no topo para o título do Figma, navegador de
+  página no menu.
+
+**Próximo passo:** conferir o `.pbix` salvo depois dos ajustes; depois fundos/títulos no Figma, tema e Retention no Claude Data.
+
+### 30/12/2026 — títulos no Power BI; design system e fundos no Figma
+
+- `.pbix` salvo às 15:38 com títulos nos visuais e filtro de data em Overview, Audience, Funnel e Products (Retention sem filtro,
+  de propósito). Revisão entregue: abas ainda "Funnel & Channel" e "Products " (espaço), 4 gráficos do Overview sem título, cartões
+  fora da grade (AOV do Overview, Audience, Funnel e o 4º da Products), donut em x=640, matriz da Retention em x=116, Last Refresh em
+  x=0, títulos a corrigir ("Cohor", "por", "By" maiúsculo, Revenue em título de gráfico que só tem Revenue no tooltip).
+- Prazo do sandbox conferido nos metadados: tabelas expiram em **21/02/2027** (`mart_product_daily` em 22/02). Guardado na memória e
+  no CLAUDE.md global (lembrete a partir de ~10/02/2027, também em outros repositórios).
+- **Figma:** arquivo "Marketing Digital — Design System" (https://www.figma.com/design/CGO8jAgsWoxja79Gi515NI), na conta do Dante.
+  Página *Design System*: coleção `Tokens` (27 variáveis: cores, espaços, raios), 9 estilos de texto (Inter), 2 de efeito,
+  componentes `Surface` (KPI/Chart/Filter), `Pill` e `Page Header`. Página *Backgrounds*: 6 fundos EN (Home 1280×792, Overview 1200,
+  Audience 1300, Funnel 1100, Products 1200, Retention 1300) com faixa de título, luzes e caixas de vidro nas posições-padrão
+  (cartões em x = 24 + 178·n; gráficos 608/1232 de largura; filtro de data em (1002, 128); Overview com faixa de 140 px, filtro em
+  (1002, 156), cartões em y = 236). Exportação PNG 2x já configurada em cada frame. Versão PT ainda não feita.
+
+**Próximo passo:** o Dante corrige a lista da revisão, exporta os PNG, põe cada um como fundo da página (Tela de fundo, Ajustar,
+transparência 0%) e deixa os visuais com fundo transparente. Depois: aba Home no Power BI, tema `.json`, fundos PT e Retention no
+Claude Data.
+
+- Mesmo dia, à noite: prompt entregue para outro modelo aplicar no Power BI os ajustes de grade/títulos, o tema, os fundos do Figma e a
+  aba Home. O outro modelo aplicou o design (`.pbix` salvo às 18:35), mas **o resultado não ficou como o Dante imaginava**. Não conferido
+  pelo Claude. Combinado: corrigir juntos no dia seguinte.
+
+**Próximo passo (31/12):** o Dante mostra (print ou descrição) o que não gostou; o Claude confere o `.pbix` de 18:35 (posições, tema,
+fundos, aba Home) e corrige com ele. Depois: fundos PT no Figma, Retention no Claude Data e o commit único com PR.
+
+### 31/12/2026 — revisão do design; paleta mais clara; fundos em português
+
+- Revisão do `.pbix` (salvo 31/12 15:56): o outro modelo **não aplicou os fundos do Figma** (os PNG nem foram exportados); aplicou só o
+  tema escuro, com fundo sólido em cada visual. Por isso a página ficou muito escura e só o Overview tem título (a caixa de texto antiga).
+  Abas renomeadas, aba Home com navegador e grade quase toda certa. Sobra: cartão AOV do Overview em (737,237) → (736,236), rosca em
+  y = 237 → 236, título do mapa → "Conversion Rate by Country", e apagar a caixa de título do Overview quando o fundo entrar.
+- **Paleta clareada** (pedido do Dante; as cores dos gráficos ele vai trocar): fundo `#182B42`, caixas `#233A57`, borda `#36507A`, texto
+  secundário `#A9B8CC`. Atualizada nas variáveis do Figma (as caixas acompanham), no degradê dos 6 fundos, no `tokens.json` e no tema
+  `theme-marketing-dark.json`, que agora deixa os visuais **sem fundo e sem borda** (a caixa vem do PNG).
+- **Fundos em português** no Figma: 6 frames `BG PT / …` (Início, Visão geral, Audiência, Funil e canais, Produtos, Retenção), na linha de
+  baixo da página Backgrounds, com todos os textos traduzidos e a mesma exportação PNG 2x. Para o Power BI em português.
+
+- PNG exportados pelo Dante: `Dashboards/design/BG/` (6 EN) e `Dashboards/design/BG PT/` (6 PT). Ele vai pôr o fundo página por página.
+- **Botão de voltar ao início** (faltava; só a Home tinha menu): pílula "← HOME" / "← INÍCIO" desenhada em (1176, 24), 80 × 27, nos 10
+  fundos que não são Home. No Power BI: botão **Em branco** em (1168, 20), 96 × 36, sem preenchimento e sem borda, Ação = Navegação de
+  página → Home; copiar para as outras páginas. **Os 10 PNG precisam ser exportados de novo** (por cima).
+
+**Próximo passo:** o Dante exporta os 12 frames (EN e PT) para `Dashboards\design\backgrounds\`, reimporta o tema e põe cada PNG como
+fundo da página. Depois: as 3 correções da revisão, o Power BI em português (cópia do `.pbix`) e o commit único.
+
 ### (antigo) Próximo passo de 08–11/10: criar o venv e instalar os pacotes. O Dante ainda não rodou nenhum
 destes comandos:
 
