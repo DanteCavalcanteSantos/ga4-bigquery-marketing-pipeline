@@ -87,13 +87,14 @@ Tabelas prontas para o Power BI, já agregadas.
 
 - [x] Conectar às marts em modo Import (nunca na `events_*`) — as 4 marts no modelo (08/12)
 - [ ] Modelo estrela: fatos + dimensão calendário + dimensões de canal, produto e país
-- [ ] Medidas DAX dos KPIs da Fase 3 — blocos 1 a 3 no modelo (20/12)
-- [ ] Página 1: visão geral (KPIs e tendência)
-- [ ] Página 2: audiência
-- [ ] Página 3: funil e canais
-- [ ] Página 4: produtos
-- [ ] Página 5: retenção e coortes
-- [ ] Revisão visual: cores, títulos e tooltips
+- [x] Medidas DAX dos KPIs da Fase 3 — 5 pastas no modelo, testadas (20–24/12)
+- [x] Página 1: visão geral (KPIs e tendência)
+- [x] Página 2: audiência
+- [x] Página 3: funil e canais
+- [x] Página 4: produtos
+- [x] Página 5: retenção e coortes
+- [ ] Revisão visual: cores, títulos e tooltips — títulos, grade e tema feitos; falta aplicar os fundos do Figma e o botão de voltar
+- [ ] Versão em português do dashboard (fundos PT prontos no Figma)
 
 ## Fase 8 — Insights
 
